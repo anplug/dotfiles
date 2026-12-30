@@ -66,12 +66,8 @@ require("lazy").setup({
         "hrsh7th/cmp-cmdline"
       }
     },
-   -- { "github/copilot.vim" },
-   -- { "CopilotC-Nvim/CopilotChat.nvim",
-   --   branch = "main",
-   --   dependencies = { "nvim-lua/plenary.nvim" }
-   -- }
   },
+
   -- Configure any other settings here. See the documentation for more details.
   -- colorscheme that will be used when installing plugins.
   install = { colorscheme = { "habamax" } },
@@ -131,10 +127,8 @@ cmp.setup.cmdline(':', {
 -- Set up LSP
 
 local capabilities = require('cmp_nvim_lsp').default_capabilities()
+vim.lsp.config('*', { capabilities = capabilities })
 
-vim.lsp.config('solargraph', {
-  capabilities = capabilities
-})
 vim.lsp.enable('solargraph')
 vim.lsp.enable('rust_analyzer')
 vim.lsp.enable('clangd')
@@ -244,52 +238,3 @@ require('nvim-web-devicons').setup {
 }
 
 vim.api.nvim_set_keymap('n', '<C-n>', ':NvimTreeToggle<CR>', {noremap = true, silent= true})
-
--- Copilot
-
-vim.g.copilot_workspace_folders = { "~/pro" }
-vim.g.copilot_proxy_strict_ssl = false
-
--- CopilotChat
-
--- require("CopilotChat").setup {
---   debug = true,
---   model = "claude-sonnet-4.5",
---   window = {
---     layout = 'vertical', -- 'vertical', 'horizontal', 'float', 'replace'
---     width = 80, -- fractional width of parent, or absolute width in columns when > 1
---     height = 0.3, -- fractional height of parent, or absolute height in rows when > 1
---   },
--- }
---
--- function CopilotChatReviewClear()
---   local ns = vim.api.nvim_create_namespace('copilot_review')
---   vim.diagnostic.reset(ns)
--- end
---
--- vim.api.nvim_create_user_command(
---   'CopilotChatReviewClear',
---   CopilotChatReviewClear,
---   {}
--- )
---
--- -- Keymaps
---
--- vim.api.nvim_set_keymap('n', 'tt',  ":CopilotChatToggle<CR>", {silent = true})
--- vim.api.nvim_set_keymap('n', 'tc',  ":CopilotChatReviewClear<CR>", {silent = true})
---
--- vim.api.nvim_set_keymap('n', 'tr',  ":'<,'>CopilotChatReview<CR>", {silent = true})
--- vim.api.nvim_set_keymap('n', 'te',  ":'<,'>CopilotChatExplain<CR>", {silent = true})
--- vim.api.nvim_set_keymap('n', 'twt', ":'<,'>CopilotChatTests<CR>", {silent = true})
--- vim.api.nvim_set_keymap('n', 'twf', ":'<,'>CopilotChatFix<CR>", {silent = true})
--- vim.api.nvim_set_keymap('n', 'two', ":'<,'>CopilotChatOptimize<CR>", {silent = true})
--- vim.api.nvim_set_keymap('n', 'twd', ":'<,'>CopilotChatDocs<CR>", {silent = true})
---
--- vim.api.nvim_set_keymap('v', 'tr',  ":'<,'>CopilotChatReview<CR>", {silent = true})
--- vim.api.nvim_set_keymap('v', 'te',  ":'<,'>CopilotChatExplain<CR>", {silent = true})
--- vim.api.nvim_set_keymap('v', 'twt', ":'<,'>CopilotChatTests<CR>", {silent = true})
--- vim.api.nvim_set_keymap('v', 'twf', ":'<,'>CopilotChatFix<CR>", {silent = true})
--- vim.api.nvim_set_keymap('v', 'two', ":'<,'>CopilotChatOptimize<CR>", {silent = true})
--- vim.api.nvim_set_keymap('v', 'twd', ":'<,'>CopilotChatDocs<CR>", {silent = true})
---
--- vim.api.nvim_set_keymap('i', '<S-Tab>', 'copilot#Accept("<Tab>")', { expr = true, silent = true })
